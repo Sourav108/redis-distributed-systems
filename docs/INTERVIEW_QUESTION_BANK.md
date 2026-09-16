@@ -381,18 +381,22 @@
 
 ---
 
-# 12. Senior Bar-Raiser Traps & Counter-Intuitive Scenarios
+---
 
-```
-┌──────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────┐
-│ Common Interview Misconception                           │ The Senior Engineering Reality                           │
-├──────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────┤
-│ "Redis transactions provide rollback on failure."        │ False. Executed commands persist even if another fails.  │
-│ "Pub/Sub guarantees at-least-once message delivery."     │ False. Zero persistence; disconnect drops messages.      │
-│ "SETNX is a complete distributed lock."                  │ False. Needs atomic PX expiration + safe Lua token check.│
-│ "Adding read replicas increases write throughput."       │ False. Replicas scale reads; all writes still hit Master.│
-│ "Redis Cluster automatically rebalances hot keys."       │ False. A hot key saturates the single node holding it.   │
-│ "AOF always guarantees zero data loss."                  │ False. appendfsync everysec has a 1-2 second loss window.│
-│ "TTL guarantees exact millisecond deletion."             │ False. Keys are deleted lazily or sampled at 10Hz.       │
-└──────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────┘
-```
+# 13. Deep Dive: Cluster Failures & Cross-Slot Scenarios
+
+### Q13.1: A Lua script touching `cart:{user_id}` and `inventory:{item_id}` throws `CROSSSLOT`. How do you resolve this without causing a cluster hot spot?
+**Model SDE-2 Answer:**
+> "In Redis Cluster, all keys touched by a multi-key command, transaction, or Lua script must hash to the exact same hash slot on the same node.
+> * **The Anti-Pattern:** Forcing them onto the same slot via a shared global hash tag (e.g., `{checkout}:cart:user_1` and `{checkout}:inventory:item_1`) causes **Hash Slot Skew**. All carts and all inventory across the entire business would collapse onto a single cluster shard, saturating its CPU and leaving other shards idle.
+> * **The Senior Architectural Solution:** Decouple the state machines. Execute inventory reservation as an atomic $O(1)$ Lua script on the inventory shard (`inventory:{item_id}`). If successful, issue an update to the cart shard (`cart:{user_id}`). If cart mutation fails, execute an asynchronous compensating rollback on the inventory shard."
+
+---
+
+### Q13.2: What happens when an entire shard (Master + Replica) dies in a Redis Cluster?
+**Model SDE-2 Answer:**
+> "Behavior is dictated by `cluster-require-full-coverage`:
+> * If set to **`yes`**: The entire cluster freezes and stops accepting writes for **all 16,384 slots**, returning `(error) CLUSTERDOWN The cluster is down`.
+> * If set to **`no`**: Surviving shards continue serving their slots without interruption. Only requests targeting the orphaned slot range fail with `(error) CLUSTERDOWN Hash slot not served`.
+> * *Production Rule:* Always configure `cluster-require-full-coverage no` to isolate outages to affected shards only."
+
