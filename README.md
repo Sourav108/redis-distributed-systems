@@ -1,5 +1,5 @@
-# Redis Distributed Systems Master Suite
-### Production-Grade Distributed Patterns in Java, Spring Boot 3 & Redis 7.2
+# Redis Distributed Systems Master Suite & Interview Portal
+### The All-In-One SDE-2 & Senior Backend Engineer Preparation Repository
 
 [![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
@@ -7,11 +7,41 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![Tests](https://img.shields.io/badge/Tests-24%20Passing-brightgreen?style=for-the-badge&logo=junit5)](https://junit.org/junit5/)
 
-An exhaustive, interview-ready reference repository implementing **10 progressive distributed systems design patterns** using Redis and Spring Boot. Built to demonstrate high-concurrency mechanics, failure recovery, atomic Lua scripting, and production hardening for SDE-2 and Senior Backend Engineer roles.
+Welcome to your **single source of truth** for mastering Redis, distributed systems architecture, production operations, and SDE-2 / Senior Backend Engineer interview loops.
+
+This repository pairs **runnable production code and tests** with **exhaustive architectural theory, 100+ interview questions, incident runbooks, and 18 complete system designs**.
 
 ---
 
-## 🏗️ Architecture & Modules
+## 📚 Master Navigation & Study Guides
+
+```
+┌───────────────────────────────────────────────┬────────────────────────────────────────────────────────┐
+│ Document / Guide                              │ Description & Key Contents                             │
+├───────────────────────────────────────────────┼────────────────────────────────────────────────────────┤
+│ 📖 REDIS_MASTER_CURRICULUM.md                 │ Complete 22-phase curriculum from basic to AWS cloud:  │
+│                                               │ event loops, COW memory, Sentinel, Cluster, Lua, etc.  │
+├───────────────────────────────────────────────┼────────────────────────────────────────────────────────┤
+│ 🎯 docs/INTERVIEW_QUESTION_BANK.md            │ 100+ SDE-2 questions with senior model answers,        │
+│                                               │ failure modes, Kleppmann Redlock critique, and traps.  │
+├───────────────────────────────────────────────┼────────────────────────────────────────────────────────┤
+│ 📐 docs/SYSTEM_DESIGN_BLUEPRINTS.md           │ Complete 14-step blueprints for 18 production designs: │
+│                                               │ Rate limiters, flash sale, Uber drivers, leaderboards. │
+├───────────────────────────────────────────────┼────────────────────────────────────────────────────────┤
+│ 💻 src/main/java/com/distributed/redis/       │ 10 runnable Spring Boot 3 modules with Lettuce,        │
+│                                               │ hardened Jackson serialization, and thread-safe locks. │
+├───────────────────────────────────────────────┼────────────────────────────────────────────────────────┤
+│ ⚡ src/main/resources/scripts/                │ Production Lua scripts: sliding-window rate limiter,   │
+│                                               │ safe lock release, and atomic inventory reservation.   │
+├───────────────────────────────────────────────┼────────────────────────────────────────────────────────┤
+│ 🧪 src/test/java/com/distributed/redis/       │ 24 unit tests verifying lock safety, rate limits,      │
+│                                               │ cache stampede prevention, and session sliding TTL.    │
+└───────────────────────────────────────────────┴────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 🏗️ The 10 Progressive Code Modules
 
 ```
                                 [ Spring Boot 3.2+ Application ]
@@ -37,91 +67,75 @@ An exhaustive, interview-ready reference repository implementing **10 progressiv
                                  [ Redis 7.2 Container / AWS ]
 ```
 
----
-
-## 📦 The 10 Progressive Modules
-
-| # | Pattern / Module | Core Class | Key Mechanics & Interview Concepts |
-| :--- | :--- | :--- | :--- |
-| **1** | **Simple Cache** | `SimpleCacheService` | Cache-Aside pattern, lazy loading, hit/miss telemetry and ratio calculation. |
-| **2** | **TTL & Avalanche Defense** | `TtlCacheService` | Jittered expiration (`base + rand(0, jitter)`), negative caching (`@@NULL@@`) to defeat Cache Penetration. |
-| **3** | **Real-Time Leaderboard** | `LeaderboardService` | Redis Sorted Sets (`ZSET`): Skip List ($O(\log N)$ updates) + Hash Table ($O(1)$ lookups). Top-$K$ range queries & 1-based ranks. |
-| **4** | **Sliding-Window Rate Limiter** | `SlidingWindowRateLimiter` | Atomic rolling-window enforcement via Lua (`sliding_window_rate_limiter.lua`) over Sorted Sets. Eliminates boundary burst defects. |
-| **5** | **Safe Distributed Lock** | `RedisDistributedLock` | `SET NX PX` with UUID + ThreadID token. Atomic safe release via Lua (`safe_release_lock.lua`) to eliminate race conditions under GC pauses. Includes `AutoCloseable` handle. |
-| **6** | **Session Store** | `SessionStoreService` | Ephemeral user session state using Redis Hashes. Sliding TTL renewal on access. |
-| **7** | **Pub/Sub Notification** | `CacheInvalidationPublisher` & `Subscriber` | Cross-instance local L1 cache (Caffeine/heap) eviction broadcasting. |
-| **8** | **Streams & Messaging** | `OrderStreamProducer` & `OrderStreamConsumerGroup` | Append-only event stream with approximate trimming (`MAXLEN ~ 50000`). Consumer groups (`XREADGROUP`), `XACK`, and Pending Entries List (PEL) crash recovery. |
-| **9** | **Idempotency Service** | `IdempotencyService` | Two-phase state transitions (`IN_PROGRESS` $\to$ `COMPLETED` payload) to guarantee exactly-once semantics during network retries. |
-| **10** | **Production Distributed Cache** | `ProductionDistributedCache` | Thundering-herd defense via distributed mutex lock, exponential spin-backoff, and **Delayed Double Deletion** against DB read-replica lag. |
+1. **Simple Cache:** [`SimpleCacheService.java`](src/main/java/com/distributed/redis/cache/SimpleCacheService.java) — Cache-Aside with hit/miss telemetry.
+2. **TTL & Avalanche Defense:** [`TtlCacheService.java`](src/main/java/com/distributed/redis/cache/TtlCacheService.java) — Randomized jitter + Negative caching (`@@NULL@@`).
+3. **Real-Time Leaderboard:** [`LeaderboardService.java`](src/main/java/com/distributed/redis/leaderboard/LeaderboardService.java) — Sorted Set `ZSET` ranking & Top-$K$ queries.
+4. **Sliding-Window Rate Limiter:** [`SlidingWindowRateLimiter.java`](src/main/java/com/distributed/redis/ratelimiter/SlidingWindowRateLimiter.java) — Atomic Lua script over Sorted Sets.
+5. **Safe Distributed Lock:** [`RedisDistributedLock.java`](src/main/java/com/distributed/redis/lock/RedisDistributedLock.java) — `SET NX PX`, safe Lua release, and `AutoCloseable` handle.
+6. **Session Store:** [`SessionStoreService.java`](src/main/java/com/distributed/redis/session/SessionStoreService.java) — Redis Hashes with sliding TTL renewal.
+7. **Pub/Sub Notification:** [`CacheInvalidationPublisher.java`](src/main/java/com/distributed/redis/pubsub/CacheInvalidationPublisher.java) & [`Subscriber.java`](src/main/java/com/distributed/redis/pubsub/CacheInvalidationSubscriber.java) — Cross-instance local L1 cache eviction.
+8. **Streams & Messaging:** [`OrderStreamProducer.java`](src/main/java/com/distributed/redis/stream/OrderStreamProducer.java) & [`ConsumerGroup.java`](src/main/java/com/distributed/redis/stream/OrderStreamConsumerGroup.java) — `XADD` approximate trim, consumer groups, and PEL crash recovery.
+9. **Idempotency Service:** [`IdempotencyService.java`](src/main/java/com/distributed/redis/idempotency/IdempotencyService.java) — Two-phase state machine (`IN_PROGRESS` $\to$ `COMPLETED`).
+10. **Production Distributed Cache:** [`ProductionDistributedCache.java`](src/main/java/com/distributed/redis/cache/ProductionDistributedCache.java) — Thundering herd mutex lock, backoff, and Delayed Double Deletion.
 
 ---
 
-## ⚡ Atomic Lua Scripts
+## 🚀 Quickstart & Verification
 
-Located in `src/main/resources/scripts/`:
-
-* **`sliding_window_rate_limiter.lua`**: Atomically trims expired entries via `ZREMRANGEBYSCORE`, checks cardinality via `ZCARD`, and appends new requests with `ZADD`.
-* **`safe_release_lock.lua`**: Verifies `redis.call('get', KEYS[1]) == ARGV[1]` before executing `del`, ensuring no thread releases another thread's lock.
-* **`atomic_inventory_reserve.lua`**: Deduplicates buyers via `SISMEMBER`, checks available stock, and decrements stock in a single $O(1)$ server execution step.
-
----
-
-## 🚀 Quickstart
-
-### Prerequisites
-* Java 17+
-* Maven 3.8+
-* Docker & Docker Compose
-
-### 1. Launch Redis
+### Start Redis via Docker Compose
 ```bash
 docker compose up -d
 ```
 
-### 2. Run Test Suite
+### Run All 24 Unit Tests
 ```bash
 mvn test
 ```
 
-### 3. Start the Spring Boot Application
+### Start Spring Boot Server
 ```bash
 mvn spring-boot:run
 ```
 
 ---
 
-## 🧪 Test Coverage Summary
+## 📅 7-Day SDE-2 Interview Revision Roadmap
 
-```text
-[INFO] Running com.distributed.redis.ratelimiter.SlidingWindowRateLimiterTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Running com.distributed.redis.cache.ProductionDistributedCacheTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Running com.distributed.redis.cache.TtlCacheServiceTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Running com.distributed.redis.cache.SimpleCacheServiceTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Running com.distributed.redis.lock.RedisDistributedLockTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Running com.distributed.redis.idempotency.IdempotencyServiceTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Running com.distributed.redis.leaderboard.LeaderboardServiceTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Running com.distributed.redis.session.SessionStoreServiceTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
-[INFO] 
-[INFO] Results:
-[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
-[INFO] BUILD SUCCESS
 ```
-
----
-
-## 🛡️ SDE-2 Interview Cheat Sheet & Failure Scenarios
-
-* **Why Redis is fast:** (1) Pure in-memory operations, (2) Non-blocking single-threaded execution eliminating context switches & locks, (3) Kernel `epoll` I/O multiplexing, (4) Custom hardware-aligned C structures (SDS, listpack, skiplist).
-* **Redis 6+ Threading:** Multi-threaded socket read/parse and response writing; **single-threaded command execution**.
-* **Approximated LRU:** Evaluates 24-bit timestamp across $N=5$ random keys, achieving true-LRU accuracy with **0 extra bytes** of pointer overhead.
-* **Copy-on-Write (COW) Memory Surges:** `BGSAVE` forks child process using Linux page tables. High write throughput duplicates 4KB pages; size `maxmemory` $\le 60\%$ of host RAM to prevent Linux OOM Killer (`SIGKILL 137`).
-* **Cluster Hash Slots:** $\text{Slot} = \text{CRC16}(\text{key}) \pmod{16384}$. Use Hash Tags `{user_100}:cart` to co-locate multi-key operations on the same shard and avoid `CROSSSLOT` errors.
-* **Kleppmann's Redlock Critique:** Asynchronous GC pauses cause lock expiration while paused; safe distributed locking requires storage-level **fencing tokens**.
+┌─────────┬──────────────────────────────────┬─────────────────────────────────────────┐
+│ Day     │ Focus Area                       │ Priority Review Topics & Guides         │
+├─────────┼──────────────────────────────────┼─────────────────────────────────────────┤
+│ Day 1   │ Redis Internals & Latency        │ • The 4 pillars of Redis speed.         │
+│         │                                  │ • Redis 6+ threaded I/O vs execution.   │
+│         │                                  │ • docs/INTERVIEW_QUESTION_BANK.md (#1)  │
+├─────────┼──────────────────────────────────┼─────────────────────────────────────────┤
+│ Day 2   │ Data Structures & Encodings      │ • Skiplist + Hash Table in Sorted Sets. │
+│         │                                  │ • SDS strings (EMBSTR vs RAW).          │
+│         │                                  │ • Redis 7.4 HEXPIRE & Bitmaps.          │
+│         │                                  │ • docs/INTERVIEW_QUESTION_BANK.md (#2)  │
+├─────────┼──────────────────────────────────┼─────────────────────────────────────────┤
+│ Day 3   │ Persistence & Memory Management  │ • Copy-on-Write page table cloning.     │
+│         │                                  │ • Approximated LRU vs True LRU.         │
+│         │                                  │ • Eviction vs Expiration (TTL Jitter).  │
+│         │                                  │ • docs/INTERVIEW_QUESTION_BANK.md (#3,4)│
+├─────────┼──────────────────────────────────┼─────────────────────────────────────────┤
+│ Day 4   │ Replication, Sentinel & Cluster  │ • Sentinel quorum vs leader majority.   │
+│         │                                  │ • 16,384 hash slots & Hash Tags {...}.  │
+│         │                                  │ • MOVED vs ASK redirection mechanics.   │
+│         │                                  │ • docs/INTERVIEW_QUESTION_BANK.md (#5,6)│
+├─────────┼──────────────────────────────────┼─────────────────────────────────────────┤
+│ Day 5   │ Distributed Locks & Lua Scripts  │ • SET NX PX with UUID token.            │
+│         │                                  │ • Safe Lua release script.              │
+│         │                                  │ • Redlock vs. Kleppmann Fencing Tokens. │
+│         │                                  │ • RedisDistributedLock.java & Lua tests │
+├─────────┼──────────────────────────────────┼─────────────────────────────────────────┤
+│ Day 6   │ Messaging & Production Ops       │ • Pub/Sub limitations vs Streams PEL.   │
+│         │                                  │ • ElastiCache vs Amazon MemoryDB.       │
+│         │                                  │ • Sizing: Keys * (Size + 56B) * 1.4.    │
+│         │                                  │ • docs/INTERVIEW_QUESTION_BANK.md (#8,10│
+├─────────┼──────────────────────────────────┼─────────────────────────────────────────┤
+│ Day 7   │ Mock System Design Whiteboard    │ • 18 Blueprints in docs/SYSTEM_DESIGN...│
+│         │                                  │ • Distributed Cache (Thundering herd).  │
+│         │                                  │ • Flash Sale & Rate Limiter in Lua.     │
+└─────────┴──────────────────────────────────┴─────────────────────────────────────────┘
+```
