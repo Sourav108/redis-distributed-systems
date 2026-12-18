@@ -23,7 +23,7 @@ struct redisObject {
 
 ```
 ┌──────────────┬────────────────────────┬─────────────┬───────────────────────────────────────┐
-│ Data Type    │ Internal Encodings     │ Time Comp.  │ SDE-2 Internal Mechanism              │
+│ Data Type    │ Internal Encodings     │ Time Comp.  │ Internal Mechanism                    │
 ├──────────────┼────────────────────────┼─────────────┼───────────────────────────────────────┤
 │ STRING       │ INT, EMBSTR, RAW       │ O(1)        │ Simple Dynamic String (SDS)           │
 ├──────────────┼────────────────────────┼─────────────┼───────────────────────────────────────┤
@@ -113,7 +113,7 @@ Level 1:  [Head] ──► [10] ─────► [Alice: 100] ──► [Bob: 
 
 ---
 
-## 5. SDE-2 Big Keys Anti-Pattern
+## 5. Big Keys Anti-Pattern
 
 ### Scenario: Storing 5,000,000 user IDs inside a single Set (`user:100:followers`).
 1. **The Anti-Pattern (Big Key):** A Set with 5M entries is a massive "Big Key". It creates severe memory skew across cluster nodes (one shard runs out of RAM while others sit empty).

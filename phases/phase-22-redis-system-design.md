@@ -1,15 +1,15 @@
 # Phase 22: The 18 Production System Designs
 
-### The Definitive System Design Blueprint for SDE-2 & Senior Backend Engineering Interviews
+### System design blueprints for Redis-backed architectures
 
-In senior system design interviews, candidates are often evaluated on whether they treat Redis as a naive key-value cache or as a versatile distributed systems building block. This phase breaks down the **18 core production architectures** powered by Redis.
+Good designs treat Redis as a versatile distributed systems building block, and more than a naive key-value cache. This phase breaks down the **18 core production architectures** powered by Redis.
 
-Each architecture follows the **Senior Architectural Framework**:
+Each architecture follows the **Architectural Framework**:
 1. **Scale & Capacity Estimation** (QPS, throughput, memory sizing)
 2. **Key Schema & Data Structure Selection** (Internal layout & time complexity)
 3. **End-to-End Architectural Flow** (ASCII sequence & component topology)
 4. **Resilience, Edge Cases & Race Conditions** (Failovers, hot keys, stampedes)
-5. **Interview Trade-offs & Deep Justifications** (Redis vs. Alternatives)
+5. **Trade-offs & Deep Justifications** (Redis vs. Alternatives)
 
 ---
 
@@ -82,7 +82,7 @@ Client ──► [ API Gateway ] ──► [ Application Service ]
    * Update Primary DB.
    * Send async delayed task (via SQS/Celery) to delete Redis key again after 500ms (covering DB read-replica replication lag).
 
-### 1.5 Interview Justification
+### 1.5 Justification
 * **Why Redis over Memcached?** Redis supports cluster sharding, atomic Lua mutex acquisition, and native data structures for negative caching.
 
 ---
@@ -690,7 +690,7 @@ EXPIRE cart:{user:10948} 1209600
 
 ---
 
-## System Design Interview Summary Matrix
+## System Design Summary Matrix
 
 | Design Target | Primary Redis Structure | Key Latency | Memory Footprint | Primary Failure Mode & Mitigation |
 | :--- | :--- | :--- | :--- | :--- |

@@ -22,7 +22,7 @@ Redis Pub/Sub provides a lightweight, real-time message fan-out engine:
 
 ## 2. The 4 Fatal Architectural Limitations of Pub/Sub
 
-Interviewers frequently test whether you know why Redis Pub/Sub **cannot be used as a reliable message broker**:
+It is important to know why Redis Pub/Sub **cannot be used as a reliable message broker**:
 
 1. **Zero Persistence:** Redis does **not** store published messages in RAM or disk. If 0 subscribers are listening at the instant a message is published, the message **vanishes permanently**.
 2. **No Message Replay or Offsets:** A newly connected subscriber cannot say *"replay messages from offset 100"*. It only sees messages arriving after the exact millisecond it connected.

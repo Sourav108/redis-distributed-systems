@@ -4,7 +4,7 @@
 
 ## 1. Architectural Comparison: ElastiCache vs. MemoryDB
 
-As a backend engineer working on AWS (and preparing for AWS Developer Associate / Solutions Architect), understanding this distinction is a major senior interview differentiator:
+For backend work on AWS, this distinction shapes every design that uses Redis as more than a cache:
 
 ```
 ┌───────────────────────────┬───────────────────────────────────┬────────────────────────────────────────┐

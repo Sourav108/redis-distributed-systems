@@ -87,4 +87,4 @@ Unlike Kafka, which writes messages to disk, **Redis Streams store everything in
 $$\text{Total Messages} = 5,000 \times 86,400 \times 90 \approx \mathbf{38.88\text{ Billion messages}}$$
 $$\text{RAM Needed} = 38.88\text{B} \times 1\text{ KB} \approx \mathbf{38.88\text{ Terabytes of RAM}}$$
 * **Cost:** Provisioning 38.88 TB of RAM on AWS ElastiCache costs $\approx \mathbf{\$150,000/month}$. On AWS MSK (Kafka) backed by S3 tiered storage, it costs $\approx \mathbf{\$2,000/month}$ ($75\times$ cheaper).
-* **Senior Verdict:** Use Redis Streams for low-latency operational event buffers (minutes to hours). Use Kafka for long-term historical replay.
+* **Verdict:** Use Redis Streams for low-latency operational event buffers (minutes to hours). Use Kafka for long-term historical replay.

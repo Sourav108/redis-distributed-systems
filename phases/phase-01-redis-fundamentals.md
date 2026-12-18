@@ -35,7 +35,7 @@ In traditional RDBMS (PostgreSQL, MySQL), data resides on disk organized into B-
 
 ---
 
-## 3. Redis vs. Memcached (The Classic SDE-2 Comparison Table)
+## 3. Redis vs. Memcached (Comparison Table)
 
 | Dimension | **Redis** | **Memcached** |
 | :--- | :--- | :--- |
@@ -54,7 +54,7 @@ In traditional RDBMS (PostgreSQL, MySQL), data resides on disk organized into B-
 > **Junior Answer:** *"Because it stores data in RAM."*  
 > **Why that's incomplete:** Python, Java, and MySQL can also store data in RAM. Placing MySQL on a `tmpfs` RAM disk does not give it Redis throughput.
 
-#### The 4 Senior Pillars:
+#### The 4 Pillars:
 1. **Pure In-Memory Storage:** All data lives in RAM without disk seek penalties. Memory access is $\approx 100\text{ ns}$ vs SSD $\approx 100{,}000\text{ ns}$.
 2. **Single-Threaded Command Execution (No Lock Contention):**
    * Eliminates OS thread context-switching overhead.
@@ -79,7 +79,7 @@ In traditional RDBMS (PostgreSQL, MySQL), data resides on disk organized into B-
 
 ---
 
-## 6. SDE-2 Interview Questions & Model Answers
+## 6. Review Questions & Model Answers
 
 ### Q1: A tech lead proposes using Redis as the primary and only database for a new FinTech banking ledger application. How do you evaluate this?
 > **Model Answer:**  

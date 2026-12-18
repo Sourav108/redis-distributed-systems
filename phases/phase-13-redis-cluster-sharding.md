@@ -19,7 +19,7 @@ $$\text{Slot} = \text{CRC16}(\text{key}) \pmod{16384}$$
 ```
 
 ### Why Exactly 16,384 ($2^{14}$) Slots and Not 65,536 ($2^{16}$)?
-Interviewers love asking this subtle architectural question:
+This is a subtle architectural question:
 1. **Heartbeat Packet Overhead (Gossip):** Every node continuously sends heartbeat PING/PONG packets to peers. Each packet contains the node’s slot configuration as a **bitmap**.
    * At 16,384 slots: Bitmap size is $\frac{16384}{8\text{ bits}} = \mathbf{2\text{ KB}}$.
    * At 65,536 slots: Bitmap size would be $\mathbf{8\text{ KB}}$, creating excessive network overhead for gossip messages.

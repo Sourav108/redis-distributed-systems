@@ -28,7 +28,7 @@ RDB generates a compact, single-file binary representation of the entire dataset
 
 ## 2. Linux Copy-on-Write (COW) Internals & Memory Surges
 
-Interviewers will test you on how `BGSAVE` reads memory without freezing the parent:
+The key question is how `BGSAVE` reads memory without freezing the parent:
 1. When `fork()` is called, Linux does **not** duplicate 20 GB of RAM. It duplicates the **Page Table** (pointers to 4KB memory pages). This takes only a few milliseconds.
 2. The memory pages are marked as **Read-Only**.
 3. **If a client writes to a key while the child is snapshotting:**

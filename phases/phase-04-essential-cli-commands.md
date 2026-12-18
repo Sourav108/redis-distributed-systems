@@ -10,7 +10,7 @@
 SETNX lock:order:100 "client_uuid"
 EXPIRE lock:order:100 30
 
--- THE MODERN SENIOR STANDARD (Atomic in 1 command)
+-- THE MODERN STANDARD (Atomic in 1 command)
 SET lock:order:100 "client_uuid" NX EX 30
 ```
 * `NX`: Only set if key does **not** already exist (Distributed lock acquire).
@@ -51,7 +51,7 @@ SCAN 17 MATCH user:* COUNT 100
 
 ```
 ┌─────────────────┬────────────────────────────────────────────────────────────┐
-│ Command         │ Production Purpose & Interview Usage                       │
+│ Command         │ Production Purpose & Usage                                 │
 ├─────────────────┼────────────────────────────────────────────────────────────┤
 │ INFO            │ Returns server stats. Key sections:                        │
 │                 │ • INFO memory: used_memory_rss, mem_fragmentation_ratio    │
@@ -76,7 +76,7 @@ SCAN 17 MATCH user:* COUNT 100
 
 ---
 
-## 4. SDE-2 Diagnostic Scenario
+## 4. Diagnostic Scenario
 
 ### Scenario: Client application throws `Pool exhausted`, while Redis reports 9,980 connected clients.
 1. **Client Pool Exhaustion vs Server Maxclients:**

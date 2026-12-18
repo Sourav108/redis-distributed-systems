@@ -1,5 +1,5 @@
 # The Complete Redis & Distributed Systems Master Curriculum
-### For SDE-2 and Senior Backend Software Engineers
+### A phase-by-phase guide to Redis internals, operations and system design
 
 ---
 
@@ -36,9 +36,9 @@
 # 1. Architectural Philosophy
 
 This curriculum follows a strict, repeatable learning structure:
-$$\textbf{UNDERSTAND} \longrightarrow \textbf{VISUALIZE} \longrightarrow \textbf{IMPLEMENT} \longrightarrow \textbf{BREAK} \longrightarrow \textbf{OPTIMIZE} \longrightarrow \textbf{DESIGN} \longrightarrow \textbf{INTERVIEW}$$
+$$\textbf{UNDERSTAND} \longrightarrow \textbf{VISUALIZE} \longrightarrow \textbf{IMPLEMENT} \longrightarrow \textbf{BREAK} \longrightarrow \textbf{OPTIMIZE} \longrightarrow \textbf{DESIGN} \longrightarrow \textbf{EXPLAIN}$$
 
-In Senior Backend and Distributed Systems interviews, candidates fail not because they cannot recite Redis commands, but because they fail to explain:
+Working with Redis well takes more than knowing its commands. It means being able to explain:
 1. What happens when the network partitions.
 2. Where memory overhead and latency actually originate.
 3. How operating system primitives (e.g., `fork`, `epoll`, page tables) interact with in-memory execution.
@@ -92,7 +92,7 @@ In traditional relational databases (PostgreSQL, MySQL), data lives primarily on
 
 ### 4. Why is Redis Fast? (The 4 Pillars)
 > **Junior Answer:** "Because data is in RAM."  
-> **Senior Answer:**
+> **Answer:**
 > 1. **In-Memory Operations:** Pure RAM access eliminates disk seek latency.
 > 2. **Non-Blocking Single-Threaded Execution:** Eliminates thread context-switching overhead, CPU cache invalidation, and internal lock contention (no mutexes/latches).
 > 3. **Non-Blocking OS I/O Multiplexing:** Uses kernel event queues (`epoll` on Linux, `kqueue` on macOS) to handle tens of thousands of connections on a single thread.
@@ -190,7 +190,7 @@ struct redisObject {
 ### 2. Core Data Structures Deep Dive
 ```
 ┌──────────────┬────────────────────────┬─────────────┬───────────────────────────────────────┐
-│ Data Type    │ Internal Encodings     │ Time Comp.  │ SDE-2 Internal Mechanism              │
+│ Data Type    │ Internal Encodings     │ Time Comp.  │ Internal Mechanism                    │
 ├──────────────┼────────────────────────┼─────────────┼───────────────────────────────────────┤
 │ STRING       │ INT, EMBSTR, RAW       │ O(1)        │ Simple Dynamic String (SDS)           │
 ├──────────────┼────────────────────────┼─────────────┼───────────────────────────────────────┤
@@ -250,7 +250,7 @@ If 1,000,000 keys expire at the exact same second:
 ### 1. The 8 Eviction Policies (`maxmemory-policy`)
 ```
 ┌─────────────────┬──────────┬────────────────────────────────────────────────────────┐
-│ Policy          │ Scope    │ Mechanics & Interview Best Use Case                    │
+│ Policy          │ Scope    │ Mechanics & Best Use Case                              │
 ├─────────────────┼──────────┼────────────────────────────────────────────────────────┤
 │ noeviction      │ All Keys │ Returns OOM error on writes. Reads still work. Default. │
 │ (Default)       │          │ Mandatory when Redis is used as a primary database.   │
@@ -543,7 +543,7 @@ $$\text{Total RAM} = \text{Key Count} \times (\text{Key Size} + \text{Value Size
 
 ```
 ┌────┬─────────────────────────────┬───────────────────┬──────────────────────────────────────────┐
-│ #  │ System Design Target        │ Primary Structure │ Core SDE-2 Architecture Pattern          │
+│ #  │ System Design Target        │ Primary Structure │ Core Architecture Pattern                │
 ├────┼─────────────────────────────┼───────────────────┼──────────────────────────────────────────┤
 │ 1  │ Distributed Cache           │ STRING            │ Cache-Aside + Stampede Mutex + CDC Inval │
 │ 2  │ API Gateway Rate Limiter    │ HASH (Token Bucket│ Local Gateway Token Batching (0ms latency│
@@ -572,7 +572,7 @@ $$\text{Total RAM} = \text{Key Count} \times (\text{Key Size} + \text{Value Size
 
 ```
 ┌─────────────┬─────────────────────┬──────────────────────┬──────────────────────┬───────────────────────────┐
-│ System      │ Primary Storage     │ Durability           │ Typical Latency      │ Best Interview Use Case   │
+│ System      │ Primary Storage     │ Durability           │ Typical Latency      │ Best Use Case             │
 ├─────────────┼─────────────────────┼──────────────────────┼──────────────────────┼───────────────────────────┤
 │ Redis       │ In-Memory RAM       │ Async RDB/AOF        │ Sub-millisecond      │ Caching, ephemeral state, │
 │             │                     │ (RPO > 0)            │ (< 1ms)              │ rate limiting, locks      │
@@ -606,6 +606,6 @@ $$\text{Total RAM} = \text{Key Count} \times (\text{Key Size} + \text{Value Size
 
 ---
 
-### Master Review Framework for Senior Interviews
-Whenever an interviewer presents a Redis architectural challenge, follow this structural format:
+### Review Framework for Redis Design Questions
+For any Redis architecture question, work through this format:
 $$\textbf{Direct Definition} \longrightarrow \textbf{Why} \longrightarrow \textbf{Internal C Mechanism} \longrightarrow \textbf{Failure Modes} \longrightarrow \textbf{Production Trade-offs}$$

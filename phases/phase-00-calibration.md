@@ -2,8 +2,8 @@
 
 ---
 
-## 1. Purpose & SDE-2 Interview Context
-Before attempting deep distributed systems interviews, you must calibrate your current comfort level. In an SDE-2 or Senior Backend interview, you are evaluated not just on whether you can run basic Redis commands, but on whether you understand:
+## 1. Purpose & Context
+Before going deep into distributed systems with Redis, calibrate your current comfort level. Real depth means more than running basic Redis commands. It means understanding:
 * **The Failure Modes:** What breaks when an availability zone fails, when network latency increases, or when an OOM occurs.
 * **The Operating System Boundary:** How Redis interacts with the Linux kernel (e.g., `fork`, `epoll`, page tables, Copy-on-Write).
 * **The Distributed Trade-offs:** CAP theorem implications (e.g., Sentinel consistency vs. Cluster partition tolerance).
@@ -14,10 +14,10 @@ Before attempting deep distributed systems interviews, you must calibrate your c
 
 Evaluate your current baseline from **1 to 5**:
 * **1 = Novice:** Only heard of it; never touched in code.
-* **2 = Junior:** Know basic syntax; used toy examples in local development.
-* **3 = Mid-Level:** Used in production via frameworks (e.g., `@Cacheable`); understand theory but not internals.
-* **4 = Senior / SDE-2:** Understand internal C data structures, event loops, clustering mechanics, and failure modes.
-* **5 = Staff / Principal:** Can debug complex production outages, kernel page-fault spikes, and design multi-region topologies from scratch.
+* **2 = Basic:** Know basic syntax; used toy examples in local development.
+* **3 = Working:** Used in production via frameworks (e.g., `@Cacheable`); understand theory but not internals.
+* **4 = Advanced:** Understand internal C data structures, event loops, clustering mechanics, and failure modes.
+* **5 = Expert:** Can debug complex production outages, kernel page-fault spikes, and design multi-region topologies from scratch.
 
 ```
 ┌─────────────────────────────────────────────────────────────┬───────────────┬──────────────────────────────────────────┐
@@ -45,7 +45,7 @@ Evaluate your current baseline from **1 to 5**:
 
 ---
 
-## 3. The 7-Day SDE-2 Study & Calibration Schedule
+## 3. The 7-Day Study & Calibration Schedule
 
 * **Day 1: Fundamentals, Architecture & CLI** (Phases 1, 2, 3, 4)
   * Understand the 4 pillars of Redis speed.

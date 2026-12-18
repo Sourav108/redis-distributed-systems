@@ -28,7 +28,7 @@
 
 ## 2. The Great Invalidation Dilemma
 
-Interviewers constantly drill candidates on this: *"When data changes in the database, do you update the cache or delete it?"*
+The core question here: *"When data changes in the database, do you update the cache or delete it?"*
 
 ### Why You Should DELETE (Evict) the Cache, Not Update It:
 1. **Lazy Evaluation:** If a record is updated 100 times before being read once, updating the cache causes 99 wasted writes.

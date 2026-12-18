@@ -1,7 +1,7 @@
 # Redis System Design Blueprints: 18 Production Architectures
-### Complete SDE-2 & Senior Backend Interview System Design Specifications
+### Complete System Design Specifications
 
-Every system design in this blueprint follows the standard 14-step senior architectural framework:
+Every system design in this blueprint follows a standard 14-step architectural framework:
 *Functional & Non-Functional Requirements $\to$ Capacity Estimation $\to$ Data Model & Keys $\to$ Architecture Flow $\to$ Failure Handling $\to$ Trade-offs*.
 
 ---

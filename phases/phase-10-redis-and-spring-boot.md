@@ -2,9 +2,9 @@
 
 ---
 
-## 1. Lettuce vs. Jedis: The SDE-2 Comparison
+## 1. Lettuce vs. Jedis: The Comparison
 
-Spring Boot switched its default Redis driver from **Jedis** to **Lettuce** in Spring Boot 2.0. Interviewers frequently ask why.
+Spring Boot switched its default Redis driver from **Jedis** to **Lettuce** in Spring Boot 2.0. The reasons matter in production.
 
 ```
 JEDIS (Thread-Unsafe / 1 Conn per Thread)        LETTUCE (Netty / Multiplexed Channel)
@@ -83,7 +83,7 @@ public class RedisConfig {
 
 ---
 
-## 4. SDE-2 Interview Questions
+## 4. Review Questions
 
 ### Q1: Why might adding a large connection pool (e.g., max-active = 500) to Lettuce degrade performance?
 > **Model Answer:**  

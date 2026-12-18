@@ -108,7 +108,7 @@ To solve the replication failover issue, Salvatore Sanfilippo created **Redlock*
 
 ---
 
-## 6. Senior Architect Conclusion: When to Use What
+## 6. Conclusion: When to Use What
 
 ```
 ┌───────────────────────────┬────────────────────────────────────────────────────────┐

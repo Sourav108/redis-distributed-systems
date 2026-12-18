@@ -30,9 +30,9 @@ When building alerts in Prometheus / Datadog / CloudWatch, monitor these metrics
 
 ## 2. Capacity Planning: The Back-of-the-Envelope Formula
 
-Interviewers love asking: *"How much RAM and which node types do we need for 50 million active sessions?"*
+A common capacity question: *"How much RAM and which node types do we need for 50 million active sessions?"*
 
-### The Senior Estimation Formula:
+### The Estimation Formula:
 $$\text{Total RAM} = \text{Key Count} \times \left( \text{Key Size} + \text{Value Size} + \text{Metadata Overhead} \right) \times \text{Headroom Buffer} \times \text{Replication Factor}$$
 
 * **Metadata Overhead per Key:** $\approx 48 - 56\text{ bytes}$ (16-byte `redisObject` + 24-byte `dictEntry` + jemalloc alignment).

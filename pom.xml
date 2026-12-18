@@ -16,7 +16,7 @@
     <artifactId>redis-distributed-systems</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <name>redis-distributed-systems</name>
-    <description>Production-grade Redis Distributed Systems reference suite for SDE-2 / Senior Backend Engineers</description>
+    <description>Redis distributed systems patterns with Spring Boot: caching, locks, rate limiting, sessions, messaging and idempotency</description>
 
     <properties>
         <java.version>17</java.version>

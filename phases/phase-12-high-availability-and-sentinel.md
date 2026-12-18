@@ -2,10 +2,10 @@
 
 ---
 
-## 1. The Critical Interview Distinction: Sentinel vs. Cluster
+## 1. The Critical Distinction: Sentinel vs. Cluster
 
-> **The #1 Interview Confusion:**
-> Candidates often say: *"We use Redis Sentinel to horizontally scale our writes across multiple nodes."*  
+> **The #1 Confusion:**
+> Engineers often say: *"We use Redis Sentinel to horizontally scale our writes across multiple nodes."*  
 > **The Truth:** **Sentinel does NOT shard data or scale writes.** Sentinel provides **Automated High Availability and Failover** for a single-primary architecture. Horizontal sharding is the job of **Redis Cluster** (Phase 13).
 
 ---
@@ -95,7 +95,7 @@ What happens when a network partition cuts the cluster into two?
   4. When the network heals, Old Master is demoted to a Replica. **It immediately wipes its RAM and resyncs with New Master.**
   5. **All writes accepted by Old Master during the partition are permanently lost!**
 
-### The SDE-2 Defense (Configuration):
+### The Defense (Configuration):
 ```text
 min-replicas-to-write 1
 min-replicas-max-lag 10

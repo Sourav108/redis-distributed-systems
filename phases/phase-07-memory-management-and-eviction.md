@@ -30,7 +30,7 @@ Incoming Write Command ──► Check: used_memory >= maxmemory?
 
 ```
 ┌─────────────────┬──────────┬────────────────────────────────────────────────────────┐
-│ Policy          │ Scope    │ Mechanics & Interview Best Use Case                    │
+│ Policy          │ Scope    │ Mechanics & Best Use Case                              │
 ├─────────────────┼──────────┼────────────────────────────────────────────────────────┤
 │ noeviction      │ All Keys │ Returns OOM error on writes. Reads still work. Default. │
 │ (Default)       │          │ Mandatory when Redis is used as a primary database.   │
@@ -58,7 +58,7 @@ Incoming Write Command ──► Check: used_memory >= maxmemory?
 
 ## 3. Approximated LRU: True LRU vs. Sampling
 
-Interviewers frequently ask: *"Why doesn't Redis use a standard Doubly Linked List + Hash Map for LRU like Java's `LinkedHashMap`?"*
+A common question: *"Why doesn't Redis use a standard Doubly Linked List + Hash Map for LRU like Java's `LinkedHashMap`?"*
 
 ### The Problem with True LRU:
 * A true LRU doubly linked list requires two 8-byte pointers (16 bytes) per key just for the list node. For 100M keys, that is **1.6 GB of RAM just for pointer overhead**.

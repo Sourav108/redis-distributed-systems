@@ -4,7 +4,7 @@
 
 ## 1. The Core Misconception: Real-Time vs. Scheduled Expiration
 
-> **The Big Interview Trap:** *"When a key's TTL reaches zero, Redis deletes it from memory immediately."*  
+> **The Big Trap:** *"When a key's TTL reaches zero, Redis deletes it from memory immediately."*  
 > **The Truth:** **False.** Redis does **not** attach an OS timer to each key. Real-time deletion of millions of individual keys would destroy CPU performance.
 
 ---
@@ -67,7 +67,7 @@ To clean up unread keys, Redis runs an active background sweep inside `serverCro
 
 ## 4. Expiration Interaction with Persistence & Replication
 
-Interviewers frequently test the intersection of expiration and distributed state:
+The tricky part is the intersection of expiration and distributed state:
 
 ### A. Master / Replica Behavior
 * **Replicas DO NOT expire keys independently.**
@@ -81,7 +81,7 @@ Interviewers frequently test the intersection of expiration and distributed stat
 
 ---
 
-## 5. SDE-2 Diagnostic Scenario
+## 5. Diagnostic Scenario
 
 ### Scenario: High Memory Footprint on Idle Cluster
 * You write session tokens to Redis with a 2-hour TTL.

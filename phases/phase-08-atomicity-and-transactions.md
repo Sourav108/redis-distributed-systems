@@ -19,9 +19,9 @@ Client 2:                INCR a (Sits in TCP buffer) ──────┘ (Must
 
 ---
 
-## 2. Why Redis Has No Rollback (The Interview Trap)
+## 2. Why Redis Has No Rollback (The Trap)
 
-> **The Big Interview Misconception:** *"Redis transactions provide rollback on failure just like SQL transactions."*  
+> **The Big Misconception:** *"Redis transactions provide rollback on failure just like SQL transactions."*  
 > **The Truth:** **False.** Redis transactions provide isolation and serialization, but they **do not provide rollback**.
 
 Consider this transaction:
@@ -91,7 +91,7 @@ Client A                          Redis Server                       Client B
 
 ---
 
-## 4. `WATCH` vs. Lua Scripts: The Senior Evolution
+## 4. `WATCH` vs. Lua Scripts: The Evolution
 
 | Feature | `WATCH` / `MULTI` / `EXEC` | Lua Script (`EVAL`) |
 | :--- | :--- | :--- |
@@ -101,7 +101,7 @@ Client A                          Redis Server                       Client B
 
 ---
 
-## 5. SDE-2 Concurrency Race Condition Bug Hunt
+## 5. Concurrency Race Condition Bug Hunt
 
 ```java
 // BUGGY CHECK-THEN-ACT ANTI-PATTERN

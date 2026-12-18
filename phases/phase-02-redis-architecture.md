@@ -4,7 +4,7 @@
 
 ## 1. The Bottleneck Hierarchy: What Actually Limits Redis?
 
-Candidates often assume CPU is the bottleneck. In 90% of production workloads, that is false:
+Engineers often assume CPU is the bottleneck. In 90% of production workloads, that is false:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -77,7 +77,7 @@ Because command execution occurs sequentially in memory, **Redis requires zero m
 
 ## 4. Redis 6+ Multi-Threaded I/O vs. Execution
 
-> **The Interview Trap:** *"Redis 6 became multi-threaded, so it can now execute commands concurrently on multiple cores."*  
+> **The Trap:** *"Redis 6 became multi-threaded, so it can now execute commands concurrently on multiple cores."*  
 > **The Truth:** **FALSE.** Command execution remains strictly single-threaded.
 
 #### What Redis 6+ Actually Offloaded to Worker Threads:
@@ -102,7 +102,7 @@ Client Sockets ◄── [I/O Thread 3] ◄── Write Sockets ◄────�
 
 ---
 
-## 5. SDE-2 Interview Scenarios & Diagnostics
+## 5. Scenarios & Diagnostics
 
 ### Scenario: Redis CPU is pinned at 100%, and all API endpoints are timing out.
 1. **Root Cause:** An $O(N)$ blocking command (e.g., `KEYS *`, `SMEMBERS`/`HGETALL` on a key with 500k elements) or an unoptimized/infinite Lua script is executing on the main thread.

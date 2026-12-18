@@ -51,7 +51,7 @@ volumes:
 
 ---
 
-## 2. Essential `redis.conf` Parameters for SDE-2s
+## 2. Essential `redis.conf` Parameters
 
 ```text
 # Network & Binding
